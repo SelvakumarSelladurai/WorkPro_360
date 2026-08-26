@@ -15,8 +15,8 @@ export const dummyEmployeeDashboardData = {
         netSalary: 2000,
     },
     employee: {
-        firstName: "John",
-        lastName: "Doe",
+        firstName: "Selvakumar",
+        lastName: "S",
         position: "Software Engineer",
         department: "Engineering",
     },
@@ -24,8 +24,8 @@ export const dummyEmployeeDashboardData = {
 
 export const dummyProfileData = {
     _id: "69b411e6f8a807df391d7b13",
-    firstName: "John",
-    lastName: "Doe",
+    firstName: "Selvakumar",
+    lastName: "S",
     email: "johndoe@example.com",
     image: null,
 };
@@ -97,8 +97,8 @@ export const dummyEmployeeData = [
             role: "EMPLOYEE",
         },
         department: "Engineering",
-        firstName: "John",
-        lastName: "Doe",
+        firstName: "Selvakumar",
+        lastName: "S",
         email: "johndoe@example.com",
         phone: "9000000001",
         position: "Senior Software Developer",
