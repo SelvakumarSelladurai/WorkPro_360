@@ -1,8 +1,8 @@
-import logo from "../assets/workpro360-logo.png";
+import logo from "../assets/workpro360-logo.png"
 
 const LoginLeftSide = () => {
     return (
-        <div className="relative hidden h-screen w-1/2 overflow-hidden bg-slate-950 md:flex lg:w-[55%]">
+        <div className="relative h-full w-full overflow-hidden bg-slate-950">
             <div className="absolute inset-0 bg-linear-to-br from-slate-900 via-slate-950 to-indigo-950" />
 
             <div className="absolute inset-x-0 top-0 h-96 bg-linear-to-b from-indigo-500/20 via-blue-500/8 to-transparent" />
@@ -16,15 +16,14 @@ const LoginLeftSide = () => {
             <div
                 className="absolute inset-0 opacity-[0.025]"
                 style={{
-                    backgroundImage:
-                        "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
+                    backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
                     backgroundSize: "40px 40px",
                 }}
             />
 
-            <div className="relative z-10 flex h-full w-full flex-col px-10 py-8 lg:px-14 lg:py-10 xl:px-20">
+            <div className="relative z-10 flex h-full w-full flex-col px-8 py-8 sm:px-10 lg:px-14 lg:py-10 xl:px-20">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center">
                         <img
                             src={logo}
                             alt="WorkPro360"
@@ -44,16 +43,16 @@ const LoginLeftSide = () => {
                 </div>
 
                 <div className="flex flex-1 items-center">
-                    <div className="max-w-xl">
+                    <div className="w-full max-w-2xl">
                         <div className="mb-5 flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
 
                             <span className="text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
                                 Workforce Management
                             </span>
                         </div>
 
-                        <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-white lg:text-5xl xl:text-[56px]">
+                        <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-[56px]">
                             Manage your
                             <br />
                             workforce with
@@ -63,16 +62,16 @@ const LoginLeftSide = () => {
                             </span>
                         </h1>
 
-                        <p className="mt-6 max-w-lg text-sm leading-7 text-slate-400 lg:text-base">
+                        <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-400 lg:text-base">
                             WorkPro360 brings employee management, attendance,
                             leave and payroll together in one simple and
                             centralized platform.
                         </p>
 
-                        <div className="mt-10 flex items-center gap-8">
+                        <div className="mt-10 flex flex-wrap items-center gap-8">
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <span className="h-2 w-2 rounded-full bg-blue-400" />
+                                    <span className="h-2 w-2 shrink-0 rounded-full bg-blue-400" />
 
                                     <span className="text-sm font-medium text-slate-300">
                                         Employee Management
@@ -84,11 +83,11 @@ const LoginLeftSide = () => {
                                 </p>
                             </div>
 
-                            <div className="h-8 w-px bg-white/10" />
+                            <div className="hidden h-8 w-px bg-white/10 sm:block" />
 
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                                    <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
 
                                     <span className="text-sm font-medium text-slate-300">
                                         Workforce Operations
@@ -114,7 +113,7 @@ const LoginLeftSide = () => {
                 </div>
             </div>
         </div>
-    );
-};
+    )
+}
 
-export default LoginLeftSide;
+export default LoginLeftSide
