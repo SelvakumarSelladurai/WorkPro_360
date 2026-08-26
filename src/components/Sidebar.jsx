@@ -1,28 +1,18 @@
-import { useEffect, useState } from "react"
-import { Link, useLocation } from "react-router-dom"
-import { dummyProfileData } from "../assets/assets"
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { dummyProfileData } from "../assets/assets";
 import { IoMenu } from "react-icons/io5";
 import { IoMdClose, IoMdPaper } from "react-icons/io"
-import { FaRegUser, FaArrowRight, FaCalendarAlt, FaCommentDollar } from "react-icons/fa"
-import { FaGear } from "react-icons/fa6"
-import { LuLayoutDashboard, LuLogOut } from "react-icons/lu"
+import { FaRegUser, FaArrowRight, FaCalendarAlt, FaCommentDollar } from "react-icons/fa";
+import { FaGear } from "react-icons/fa6";
+import { LuLayoutDashboard, LuLogOut } from "react-icons/lu";
 
 const Sidebar = () => {
     const { pathname } = useLocation()
-    const [userName, setUserName] = useState("")
     const [mobileOpen, setMobileOpen] = useState(false)
 
+    const userName = `${dummyProfileData.firstName} ${dummyProfileData.lastName}`
     const role = "ADMIN"
-
-    useEffect(() => {
-        if (dummyProfileData) {
-            setUserName(`${dummyProfileData.firstName} ${dummyProfileData.lastName}`)
-        }
-    }, [])
-
-    useEffect(() => {
-        setMobileOpen(false)
-    }, [pathname])
 
     const navItems = [
         {
@@ -95,27 +85,25 @@ const Sidebar = () => {
                 </div>
             </div>
 
-            {userName && (
-                <div className="mx-3 mt-5 mb-1 p-3 rounded-lg bg-white/5 border border-white/10">
-                    <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center ring-1 ring-white/10 shrink-0">
-                            <span className="text-slate-300 text-xs font-semibold">
-                                {userName.charAt(0).toUpperCase()}
-                            </span>
-                        </div>
+            <div className="mx-3 mt-5 mb-1 p-3 rounded-lg bg-white/5 border border-white/10">
+                <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center ring-1 ring-white/10 shrink-0">
+                        <span className="text-slate-300 text-xs font-semibold">
+                            {userName.charAt(0).toUpperCase()}
+                        </span>
+                    </div>
 
-                        <div className="min-w-0">
-                            <p className="text-[13px] font-medium text-slate-200 truncate">
-                                {userName}
-                            </p>
+                    <div className="min-w-0">
+                        <p className="text-[13px] font-medium text-slate-200 truncate">
+                            {userName}
+                        </p>
 
-                            <p className="text-[11px] text-slate-500 truncate">
-                                {role === "ADMIN" ? "Administrator" : "Employee"}
-                            </p>
-                        </div>
+                        <p className="text-[11px] text-slate-500 truncate">
+                            {role === "ADMIN" ? "Administrator" : "Employee"}
+                        </p>
                     </div>
                 </div>
-            )}
+            </div>
 
             <div className="px-5 pt-5 pb-2">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
@@ -125,23 +113,21 @@ const Sidebar = () => {
 
             <nav className="flex-1 px-3 space-y-1 overflow-y-auto">
                 {navItems.map((item) => {
-                    const isActive =
-                        pathname === item.href ||
-                        pathname.startsWith(`${item.href}/`)
-
+                    const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
                     const Icon = item.icon
 
                     return (
                         <Link
                             key={item.name}
                             to={item.href}
+                            onClick={() => setMobileOpen(false)}
                             className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-medium transition-all duration-150 ${isActive
                                 ? "bg-indigo-500/15 text-indigo-300"
                                 : "text-slate-300 hover:text-white hover:bg-white/5"
                                 }`}
                         >
                             {isActive && (
-                                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.75 h-5 rounded-r-full bg-indigo-500" />
+                                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.75 h-4.25 rounded-r-full bg-indigo-500" />
                             )}
 
                             <Icon
