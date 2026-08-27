@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { dummyAdminDashboardData } from "../assets/assets"
 import Loading from "../components/Loading"
 import EmployeeDashboard from "../components/EmployeeDashboard"
+import AdminDashboard from "../components/AdminDashboard"
 
 const Dashboard = () => {
     const [data, setData] = useState(null)
@@ -23,18 +24,14 @@ const Dashboard = () => {
 
     if (!data) {
         return (
-            <p className="text-center text-slate-500 py-12">
+            <p className="py-12 text-center text-slate-500">
                 Failed to load dashboard
             </p>
         )
     }
 
-    if (data.role === "E") {
-        return (
-            <div>
-                Admin Dashboard
-            </div>
-        )
+    if (data.role === "Admin") {
+        return <AdminDashboard data={data} />
     }
 
     return <EmployeeDashboard data={data} />
