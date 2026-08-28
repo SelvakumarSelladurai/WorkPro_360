@@ -18,9 +18,9 @@ const Dashboard = () => {
         return () => clearTimeout(timer)
     }, [])
 
-    if (loading) {
-        return <Loading />
-    }
+    // if (loading) {
+    //     return <Loading />
+    // }
 
     if (!data) {
         return (
