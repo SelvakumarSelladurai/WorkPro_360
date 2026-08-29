@@ -1,26 +1,42 @@
 export const DEPARTMENTS = ["Engineering", "Human Resources", "Marketing", "Sales", "Finance", "Operations", "IT Support", "Customer Success", "Product Management", "Design"];
 
 export const dummyAdminDashboardData = {
-    role: "ADMIN",
-    totalEmployees: 3,
-    totalDepartments: 10,
-    todayAttendance: 1,
-    pendingLeaves: 1,
-};
+    role: "Admin",
+
+    employee: {
+        firstName: "Selvakumar",
+        lastName: "S",
+        position: "Frontend Developer",
+        department: "Engineering",
+    },
+
+    currentMonthAttendance: 22,
+
+    pendingLeaves: 2,
+
+    latestPayslip: {
+        netSalary: 45000,
+    },
+}
+
 
 export const dummyEmployeeDashboardData = {
+    role: "EMPLOYEE",
+
     currentMonthAttendance: 20,
     pendingLeaves: 2,
+
     latestPayslip: {
         netSalary: 2000,
     },
+
     employee: {
         firstName: "Selvakumar",
         lastName: "S",
         position: "Software Engineer",
         department: "Engineering",
     },
-};
+}
 
 export const dummyProfileData = {
     _id: "69b411e6f8a807df391d7b13",
